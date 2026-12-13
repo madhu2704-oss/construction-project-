@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Construction Budget Calculator</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #4facfe, rgb(55, 68, 143));
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1100px;
+        }
+        
+        .calculator-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        h1 {
+            color: #0d6efd;
+            font-weight: bold;
+        }
+        
+        .house-img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+        
+        .form-control,
+        .form-select {
+            height: 50px;
+            font-size: 18px;
+        }
+        
+        .btn-custom {
+            width: 100%;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 10px;
+            padding: 12px;
+        }
+        
+        .result-box {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 25px;
+            border-left: 6px solid #0d6efd;
+        }
+        
+        .result-box p {
+            font-size: 18px;
+        }
+        
+        @media(max-width:768px) {
+            .house-img {
+                height: 220px;
+            }
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container mt-5 mb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+
+                <div class="card calculator-card p-4">
+
+                    <h1 class="text-center mb-4">
+                        🏠 Construction Budget Calculator
+                    </h1>
+
+                    <!-- 3D House Image -->
+                    <div class="text-center mb-4">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1200" class="house-img shadow" alt="3D House">
+                    </div>
+
+                    <!-- Area Input -->
+                    <div class="mb-3">
+                        <label class="form-label">
+                        House Area (Square Feet)
+                    </label>
+
+                        <input type="number" class="form-control" id="area" placeholder="Enter House Area">
+                    </div>
+
+                    <!-- Budget Type -->
+                    <div class="mb-3">
+                        <label class="form-label">
+                        Select Budget Type
+                    </label>
+
+                        <select class="form-select" id="budgetType">
+
+                        <option value="1800">
+                            Low Budget (₹1800 / sq.ft)
+                        </option>
+
+                        <option value="2500">
+                            Medium Budget (₹2500 / sq.ft)
+                        </option>
+
+                        <option value="3500">
+                            Luxury Budget (₹3500 / sq.ft)
+                        </option>
+
+                    </select>
+                    </div>
+
+                    <!-- Buttons -->
+                    <button class="btn btn-primary btn-custom" onclick="calculateBudget()">
+                    Calculate Budget
+                </button>
+
+                    <button class="btn btn-danger btn-custom mt-3" onclick="resetForm()">
+                    Reset
+                </button>
+
+                    <!-- Result -->
+                    <div id="result" class="result-box d-none">
+
+                        <h3 class="text-success">
+                            Estimated Budget
+                        </h3>
+
+                        <hr>
+
+                        <p>
+                            <strong>Total Construction Cost:</strong> ₹ <span id="totalCost"></span>
+                        </p>
+
+                        <p>
+                            <strong>Cement Cost (15%):</strong> ₹ <span id="cement"></span>
+                        </p>
+
+                        <p>
+                            <strong>Steel Cost (20%):</strong> ₹ <span id="steel"></span>
+                        </p>
+
+                        <p>
+                            <strong>Bricks Cost (25%):</strong> ₹ <span id="bricks"></span>
+                        </p>
+
+                        <p>
+                            <strong>Labor Cost (40%):</strong> ₹ <span id="labor"></span>
+                        </p>
+
+                        <p>
+                            <strong>GST (18%):</strong> ₹ <span id="gst"></span>
+                        </p>
+
+                        <hr>
+
+                        <h4 class="text-primary">
+                            Final Cost: ₹ <span id="finalCost"></span>
+                        </h4>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function calculateBudget() {
+
+            let area =
+                document.getElementById("area").value;
+
+            let budgetType =
+                document.getElementById("budgetType").value;
+
+            // Validation
+            if (area === "" || area <= 0) {
+                alert("Please enter valid area");
+                return;
+            }
+
+            // Total Cost
+            let totalCost =
+                area * budgetType;
+
+            // Material Split
+            let cement =
+                totalCost * 0.15;
+
+            let steel =
+                totalCost * 0.20;
+
+            let bricks =
+                totalCost * 0.25;
+
+            let labor =
+                totalCost * 0.40;
+
+            // GST
+            let gst =
+                totalCost * 0.18;
+
+            // Final Cost
+            let finalCost =
+                totalCost + gst;
+
+            // Show Result
+            document.getElementById("result")
+                .classList.remove("d-none");
+
+            document.getElementById("totalCost")
+                .innerHTML =
+                totalCost.toLocaleString();
+
+            document.getElementById("cement")
+                .innerHTML =
+                cement.toLocaleString();
+
+            document.getElementById("steel")
+                .innerHTML =
+                steel.toLocaleString();
+
+            document.getElementById("bricks")
+                .innerHTML =
+                bricks.toLocaleString();
+
+            document.getElementById("labor")
+                .innerHTML =
+                labor.toLocaleString();
+
+            document.getElementById("gst")
+                .innerHTML =
+                gst.toLocaleString();
+
+            document.getElementById("finalCost")
+                .innerHTML =
+                finalCost.toLocaleString();
+        }
+
+        // Reset Button
+        function resetForm() {
+
+            document.getElementById("area").value = "";
+
+            document.getElementById("budgetType")
+                .selectedIndex = 0;
+
+            document.getElementById("result")
+                .classList.add("d-none");
+        }
+    </script>
+
+</body>
+
+</html>
